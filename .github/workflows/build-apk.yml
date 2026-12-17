@@ -24,6 +24,12 @@ jobs:
         with:
           channel: stable
 
+      - name: Generate Android platform
+        working-directory: Salehuddin_Creator_Creator_Suite
+        run: |
+          rm -rf android
+          flutter create --platforms=android --org com.salehuddin .
+
       - name: Install dependencies
         working-directory: Salehuddin_Creator_Creator_Suite
         run: flutter pub get
@@ -46,4 +52,4 @@ jobs:
           name: salehuddin-creator-apk
           path: Salehuddin_Creator_Creator_Suite/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-  
+          
